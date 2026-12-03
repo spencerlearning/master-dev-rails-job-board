@@ -9,6 +9,16 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
+  resources :jobs
+  # get "/jobs", to: "jobs#index"
+  # get "/jobs/:id", to: "jobs#show"
+  # get "/jobs/new", to: "jobs#new"
+  # post"/jobs", to: "jobs#create"
+  # get "/jobs/:id/edit", to: "jobs#edit"
+  # put "/jobs/:id", to: "jobs#update"
+  # patch "/jobs/:id", to: "jobs#update"
+  # delete "jobs/:id", to: "jobs#destroy"
+
   # Defines the root path route ("/")
   root "jobs#index"
 end
