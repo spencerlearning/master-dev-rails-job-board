@@ -29,6 +29,17 @@
   </head>
 
   <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><strong>JobBoard</strong></li>
+          <li><%= link_to "All Jobs", root_path %></li>
+        </ul>
+        <ul>
+          <li><%= link_to "Post a job", "#" %></li>
+        </ul>
+      </nav>
+    </header>
     <main class="container">
       <%= yield %>
     </main>
