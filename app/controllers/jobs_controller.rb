@@ -1,10 +1,13 @@
 class JobsController < ApplicationController
+  # before_action :set_job, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_job, only: [ :show ]
+
   def index
     @jobs = Job.all
   end
 
   def show
-    @job = Job.find(params[:id])
+    set_job
   end
 
   def new
@@ -21,6 +24,12 @@ class JobsController < ApplicationController
   end
 
   private
+
+  def set_job
+    @job = Job.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to root_path
+  end
 
   def job_params
     # Strong parameters
