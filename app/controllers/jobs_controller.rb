@@ -23,6 +23,7 @@ class JobsController < ApplicationController
   private
 
   def job_params
+    # Strong parameters
     allowed_attributes = [
       :title, :company, :salary, :region, :apply_url, :apply_email
     ]
