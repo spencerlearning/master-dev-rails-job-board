@@ -1,6 +1,6 @@
 class JobsController < ApplicationController
   # before_action :set_job, only: [ :show, :edit, :update, :destroy ]
-  before_action :set_job, only: [ :show ]
+  before_action :set_job, only: [ :show, :edit ]
 
   def index
     @jobs = Job.all
@@ -21,6 +21,9 @@ class JobsController < ApplicationController
     else
       render :new, status: :unprocessable_content
     end
+  end
+
+  def edit
   end
 
   private
