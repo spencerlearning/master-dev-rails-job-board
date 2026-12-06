@@ -1,13 +1,11 @@
 class JobsController < ApplicationController
-  # before_action :set_job, only: [ :show, :edit, :update, :destroy ]
-  before_action :set_job, only: [ :show, :edit, :update ]
+  before_action :set_job, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @jobs = Job.all
   end
 
   def show
-    set_job
   end
 
   def new
@@ -32,6 +30,11 @@ class JobsController < ApplicationController
     else
       render :edit, status: :unprocessable_content
     end
+  end
+
+  def destroy
+    @job.destroy
+    redirect_to root_path, notice: "Job has been deleted"
   end
 
   private
