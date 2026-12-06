@@ -1,6 +1,6 @@
 class JobsController < ApplicationController
   # before_action :set_job, only: [ :show, :edit, :update, :destroy ]
-  before_action :set_job, only: [ :show, :edit ]
+  before_action :set_job, only: [ :show, :edit, :update ]
 
   def index
     @jobs = Job.all
@@ -24,6 +24,14 @@ class JobsController < ApplicationController
   end
 
   def edit
+  end
+
+  def update
+    if @job.update(job_params)
+      redirect_to @job, notice: "Job was updated successfully"
+    else
+      render :edit, status: :unprocessable_content
+    end
   end
 
   private
