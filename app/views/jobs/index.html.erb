@@ -4,6 +4,6 @@
   <%#= render partial: "jobs/job", locals: { job: job } %>
 <%# end %>
 
-<% if @jobs.none %>
+<% if @jobs.none? %>
   <article>Check back later for new jobs</article>
 <% end %>
