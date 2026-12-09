@@ -7,6 +7,8 @@
   <%= @job.region %>
 </p>
 
+<%= @job.description %>
+
 <h5>Apply for this job</h5>
 <%# Use URI to securely render a user-provided URL in a Rails view to prevent malicious script injection %>
 <%= link_to "Website", URI.parse(@job.apply_url).to_s, role: :button if @job.apply_url? %>
