@@ -32,6 +32,11 @@
   </div>
 
   <div>
+    <%= form.label :description %>
+    <%= form.rich_textarea :description, required: true, placeholder: "Write the job description here..." %>
+  </div>
+
+  <div>
     <%= form.submit %>
   </div>
 <% end %>
