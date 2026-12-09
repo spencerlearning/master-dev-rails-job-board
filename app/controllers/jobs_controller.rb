@@ -48,7 +48,7 @@ class JobsController < ApplicationController
   def job_params
     # Strong parameters
     allowed_attributes = [
-      :title, :company, :salary, :region, :apply_url, :apply_email
+      :title, :company, :salary, :region, :apply_url, :apply_email, :description
     ]
     # allowed_attributes += [] if Current.user&.admin?
     params.expect(job: allowed_attributes)
