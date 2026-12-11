@@ -37,6 +37,11 @@
         </ul>
         <ul>
           <li><%= link_to "Post a job", new_job_path %></li>
+          <% if authenticated? %>
+            <%= button_to "Logout", session_path, method: :delete %>
+          <% else %>
+            <%= link_to "Login", new_session_path  %>
+          <% end %>
         </ul>
       </nav>
     </header>
