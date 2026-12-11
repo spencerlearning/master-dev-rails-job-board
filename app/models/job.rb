@@ -1,4 +1,9 @@
 class Job < ApplicationRecord
+  # The `optional: true` allows a job to be valid
+  # without an associated user. We need it because of
+  # the `has_many :jobs, dependent: :nullify` in User model
+  belongs_to :user, optional: true
+
   has_rich_text :description
 
   validates :title, :company, :salary, :region, presence: true
