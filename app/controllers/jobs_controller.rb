@@ -1,4 +1,5 @@
 class JobsController < ApplicationController
+  allow_unauthenticated_access only: [ :index, :show ]
   before_action :set_job, only: [ :show, :edit, :update, :destroy ]
 
   def index
