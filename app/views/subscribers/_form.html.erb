@@ -1,0 +1,16 @@
+<article>
+  <h6>Get jobs delivered to your inbox</h6>
+
+   <%# In a Rails form_with helper, what happens when you pass model: Subscriber.new directly in the view without instantiating it in the controller?
+   Rails will create a new instance of the Subscriber model in memory at render time. This is sufficient for simple forms where you don't need to handle validation errors or pass data from the controller. The form will still generate the correct routes and field names based on the model.
+   %>
+  <%= form_with model: Subscriber.new do |form| %>
+    <fieldset role="group">
+      <%= form.email_field :email, placeholder: "you@example.com", required: true %>
+      <%# What is the difference between using form.button and form.submit in a Rails form helper?
+      form.button generates a <button> tag while form.submit generates an <input type="submit"> tag. They are functionally similar for basic submit actions. The main difference is that <button> tags can contain HTML content inside them, while <input> tags cannot. For simple text submissions, either works.
+       %>
+      <%= form.submit "Subscribe" %>
+    </fieldset>
+  <% end %>
+</article>
