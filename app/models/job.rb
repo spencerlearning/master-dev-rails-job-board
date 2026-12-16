@@ -21,3 +21,7 @@ class Job < ApplicationRecord
     [ id, title, "at", company ].join("-").parameterize
   end
 end
+
+def owner?
+  user_id? && user == Current.user
+end
