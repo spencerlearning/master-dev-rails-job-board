@@ -5,9 +5,10 @@
   <li>
     <%= link_to job do %>
       <%= job.title %> at <%= job.company %>
-    <%= end %>
+    <% end %>
     <div>
-      <%= number_to_currency job.salary %> - <%= job.region %>
+      <%= number_to_currency job.salary, precision:0 %> -
+      <%= job.region %>
     </div>
   </li>
   <% end %>
