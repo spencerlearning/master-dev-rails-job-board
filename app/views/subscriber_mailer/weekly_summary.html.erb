@@ -1,5 +1,14 @@
-<h1>Subscriber#weekly_summary</h1>
+<h1>New jobs this week</h1>
 
-<p>
-  <%= @greeting %>, find me in app/views/subscriber_mailer/weekly_summary.html.erb
-</p>
+<ul>
+  <% params[:jobs].each do |job| %>
+  <li>
+    <%= link_to job do %>
+      <%= job.title %> at <%= job.company %>
+    <%= end %>
+    <div>
+      <%= number_to_currency job.salary %> - <%= job.region %>
+    </div>
+  </li>
+  <% end %>
+</ul>
