@@ -26,6 +26,7 @@ Rails.application.routes.draw do
   # delete "jobs/:id", to: "jobs#destroy"
 
   resources :subscribers, only: [ :create ]
+  resource :unsubscribe, only: [ :show, :destroy ]
 
   # Defines the root path route ("/")
   root "jobs#index"
