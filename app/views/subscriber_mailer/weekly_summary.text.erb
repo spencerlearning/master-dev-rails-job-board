@@ -5,3 +5,7 @@ New jobs this week
   <%= number_to_currency job.salary, precision:0 %> - <%= job.region %>
   <%= job_url(job) %>
 <% end %>
+
+Unsubscribe: <%= unsubscribe_url(
+  token: params[:subscriber].generate_token_for(:unsubscribe)
+  ) %>

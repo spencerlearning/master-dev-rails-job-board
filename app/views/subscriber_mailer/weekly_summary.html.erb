@@ -13,3 +13,7 @@
   </li>
   <% end %>
 </ul>
+
+<%= link_to "Unsubscribe", unsubscribe_url(
+  token: params[:subscriber].generate_token_for(:unsubscribe)
+  ) %>
