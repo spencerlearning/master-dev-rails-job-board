@@ -1,3 +1,7 @@
-Subscriber#weekly_summary
+New jobs this week
 
-<%= @greeting %>, find me in app/views/subscriber_mailer/weekly_summary.text.erb
+<% params[:jobs].each do |job| %>
+  <%= job.title %> at <%= job.company %>
+  <%= number_to_currency job.salary %> - <%= job.region %>
+  <%= job_url(job) %>
+<% end %>
