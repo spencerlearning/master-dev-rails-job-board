@@ -1,0 +1,8 @@
+<%# subscribers_controller#create action calls this view.
+Because of the turbo_frame_tag it only renders in the part
+of the calling page enclosed in corresponding
+`turbo_frame_tag :subscribe_form` tags
+%>
+<%= turbo_frame_tag :subscribe_form do %>
+  <h6>Thanks for subscribing!</h6>
+<% end %>
