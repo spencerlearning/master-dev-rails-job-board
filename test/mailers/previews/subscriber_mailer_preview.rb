@@ -3,7 +3,7 @@ class SubscriberMailerPreview < ActionMailer::Preview
   # Preview this email at http://localhost:3000/rails/mailers/subscriber_mailer/weekly_summary
   def weekly_summary
     SubscriberMailer.with(
-      subscriber: Subscriber.last || Subscriber.new,
+      subscriber: Subscriber.where(email: "test@example.com").first_or_create,
       jobs: Job.all
       ).weekly_summary
   end
