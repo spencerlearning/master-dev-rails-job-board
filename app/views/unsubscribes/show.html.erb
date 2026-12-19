@@ -1,0 +1,5 @@
+<h1>Unsubscribe</h1>
+
+<p>Unsubscribe <%= @subscriber.email %> from weekly job emails?</p>
+
+<%= button_to "Unsubscribe", unsubscribe_path(token: params[:token]), method: :delete %>
