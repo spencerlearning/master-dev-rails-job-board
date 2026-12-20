@@ -31,4 +31,4 @@ en:
   hello: "Hello world"
   subscriber_mailer:
     weekly_summary:
-      subject: "New Jobs this week"
+      subject: "New jobs this week"
