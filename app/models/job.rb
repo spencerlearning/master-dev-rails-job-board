@@ -8,6 +8,8 @@ class Job < ApplicationRecord
 
   scope :weekly_summary, -> { where(created_at: 1.week.ago..) }
 
+  after_create_commit -> { broadcast_action_later_to :jobs, action: :prepend, target: :jobs }
+
   validates :title, :company, :salary, :region, presence: true
   # validates :apply_url, presence: true, unless: :apply_email?
   # validates :apply_email, presence: true, unless: :apply_url?
