@@ -1,4 +1,8 @@
-<div id="<%= dom_id(job) %>"%>
+<%= tag.div id: dom_id(job) do %>
+  <%# Why should the turbo_stream_from call be placed inside the partial rather than outside the div containing the record?
+   Placing turbo_stream_from inside the partial ensures that whenever a new record is rendered and added to the page, it automatically subscribes to changes for that specific record. If placed outside, the subscription is only established for records that exist when the page initially loads. When a new record is created and its partial is rendered, it won't have its own subscription connection, so updates to that new record won't be broadcast to the client. Additionally, placing it inside prevents duplicate subscriptions - if the element gets replaced, the old subscription is removed and a new one is established, avoiding multiple stacked subscriptions that would cause duplicate broadcasts. %>
+  <%= turbo_stream_from job %>
+
   <h3>
     <%= link_to job do %>
       <%= job.title %> at <%= job.company %>
@@ -8,4 +12,4 @@
     <%= number_to_currency(job.salary, precision: 0) %> -
     <%= job.region %>
   </p>
-</div>
+<% end %>
