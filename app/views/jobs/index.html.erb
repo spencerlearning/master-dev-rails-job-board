@@ -1,3 +1,4 @@
+<%# turbo_stream_from creates a Turbo Cable Stream Source element that wires up Action Cable (WebSockets) behind the scenes. It subscribes the page to a specific channel so that when messages are broadcast to that channel, the page can automatically update with the new content. %>
 <%= turbo_stream_from :jobs %>
 
 <div id="jobs">
